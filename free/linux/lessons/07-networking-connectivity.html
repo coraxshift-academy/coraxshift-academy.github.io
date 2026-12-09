@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 7: Networking &amp; Connectivity · Coraxshift DevOps Academy</title>
+<meta name="description" content="Networking = can your app talk, and can others reach it? Check IP, ports, DNS, and reachability.">
+<link rel="canonical" href="https://coraxshift-academy.github.io/free/linux/lessons/07-networking-connectivity.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lesson 7: Networking &amp; Connectivity · Coraxshift DevOps Academy">
+<meta property="og:description" content="Networking = can your app talk, and can others reach it? Check IP, ports, DNS, and reachability.">
+<meta property="og:url" content="https://coraxshift-academy.github.io/free/linux/lessons/07-networking-connectivity.html">
+<meta property="og:site_name" content="Coraxshift DevOps Academy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Nkechi Anna Ahanonye">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Coraxshift DevOps Academy",
+   "item": "https://coraxshift-academy.github.io/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Free Linux lessons",
+   "item": "https://coraxshift-academy.github.io/free/linux/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Lesson 7: Networking & Connectivity",
+   "item": "https://coraxshift-academy.github.io/free/linux/lessons/07-networking-connectivity.html"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Lesson 7: Networking & Connectivity",
+ "description": "Networking = can your app talk, and can others reach it? Check IP, ports, DNS, and reachability.",
+ "url": "https://coraxshift-academy.github.io/free/linux/lessons/07-networking-connectivity.html",
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://coraxshift-academy.github.io/free/linux/lessons/07-networking-connectivity.html"
+ },
+ "datePublished": "2026-12-09",
+ "dateModified": "2026-12-09",
+ "inLanguage": "en",
+ "timeRequired": "PT15M",
+ "educationalLevel": "Beginner",
+ "proficiencyLevel": "Beginner",
+ "teaches": [
+  "ip addr",
+  "ip route",
+  "ping -c 4",
+  "ss -tuln",
+  "netstat -tuln",
+  "curl -I",
+  "curl",
+  "wget",
+  "traceroute",
+  "nslookup",
+  "dig +short",
+  "ssh",
+  "hostname -I",
+  "cat /etc/hosts"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Nkechi Anna Ahanonye",
+  "url": "https://www.linkedin.com/in/nkechiahanonye",
+  "jobTitle": "Cloud & DevOps Engineer"
+ },
+ "publisher": {
+  "@type": "EducationalOrganization",
+  "name": "Coraxshift DevOps Academy",
+  "url": "https://coraxshift-academy.github.io/index.html"
+ },
+ "isPartOf": {
+  "@type": "Course",
+  "name": "Free preview: Linux",
+  "url": "https://coraxshift-academy.github.io/free/linux/index.html"
+ },
+ "about": {
+  "@type": "Thing",
+  "name": "Linux command line"
+ }
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="brand"><b>Coraxshift</b><span>DevOps Academy</span></div>
+  <a href="../../../index.html">Academy home</a>
+</div></header>
+<main><div class="wrap">
+<nav class="crumbs"><a href="../../../index.html">Academy</a> › <a href="../index.html">Free Linux lessons</a> › Lesson 7</nav>
+<h1>Lesson 7: Networking &amp; Connectivity</h1>
+<div class="meta"><span>Beginner</span><span>about 15 minutes</span><span>14 commands</span><span>Lesson 7 of 12</span></div>
+<div class="def"><b>Definition first</b>Networking = can your app talk, and can others reach it? Check IP, ports, DNS, and reachability.</div>
+<div class="note"><b>Where to run this:</b> Codespaces (Ubuntu). Use ip, ss, ping, curl. Do NOT scan networks you do not own. Note: ping uses ICMP, which is often blocked in Codespaces — ping failing does NOT always mean you broke something. Use curl to double-check.</div>
+<nav class="toc"><div>On this page</div><ol><li><a href="#commands">Command reference</a></li><li><a href="#walkthrough">Walkthrough</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#practice">Practice task</a></li><li><a href="#quiz">Quiz</a></li></ol></nav>
+<h2 id="commands">Command reference</h2>
+<div class="cmd">
+<h3><code>ip addr</code><em>Show IP</em></h3>
+<p>Shows interfaces + IPs.</p>
+<pre><code>$ ip addr show eth0</code></pre>
+<p class="see"><b>Should see</b>inet 172.17.0.2/16</p>
+</div>
+<div class="cmd">
+<h3><code>ip route</code><em>Show Route</em></h3>
+<p>Shows default route.</p>
+<pre><code>$ ip route</code></pre>
+<p class="see"><b>Should see</b>default via 172.17.0.1</p>
+</div>
+<div class="cmd">
+<h3><code>ping -c 4</code><em>Test Reachability</em></h3>
+<p>Sends 4 pings. May be blocked in Codespaces.</p>
+<pre><code>$ ping -c 4 google.com</code></pre>
+<p class="see"><b>Should see</b>4 packets transmitted, 4 received OR blocked</p>
+</div>
+<div class="cmd">
+<h3><code>ss -tuln</code><em>Listening Ports</em></h3>
+<p>Shows listening ports.</p>
+<pre><code>$ ss -tuln</code></pre>
+<p class="see"><b>Should see</b>tcp LISTEN 0.0.0.0:80</p>
+</div>
+<div class="cmd">
+<h3><code>netstat -tuln</code><em>Older Ports Tool</em></h3>
+<p>Older tool for ports.</p>
+<pre><code>$ netstat -tuln</code></pre>
+<p class="see"><b>Should see</b>tcp 0.0.0.0:80 LISTEN</p>
+</div>
+<div class="cmd">
+<h3><code>curl -I</code><em>Test Web</em></h3>
+<p>Fetches headers. Use this if ping is blocked.</p>
+<pre><code>$ curl -I https://example.com</code></pre>
+<p class="see"><b>Should see</b>HTTP/1.1 200 OK</p>
+</div>
+<div class="cmd">
+<h3><code>curl</code><em>Fetch Body</em></h3>
+<p>Fetches full response.</p>
+<pre><code>$ curl https://api.github.com</code></pre>
+<p class="see"><b>Should see</b>{...json...}</p>
+</div>
+<div class="cmd">
+<h3><code>wget</code><em>Download File</em></h3>
+<p>Downloads file.</p>
+<pre><code>$ wget -O app.tar.gz</code></pre>
+<p class="see"><b>Should see</b>Saved app.tar.gz</p>
+</div>
+<div class="cmd">
+<h3><code>traceroute</code><em>Trace Path</em></h3>
+<p>Shows hops to host.</p>
+<pre><code>$ traceroute google.com</code></pre>
+<p class="see"><b>Should see</b>1 gateway, 2 ..., 10 google</p>
+</div>
+<div class="cmd">
+<h3><code>nslookup</code><em>DNS Lookup</em></h3>
+<p>Queries DNS.</p>
+<pre><code>$ nslookup google.com</code></pre>
+<p class="see"><b>Should see</b>Address: 142.250.x.x</p>
+</div>
+<div class="cmd">
+<h3><code>dig +short</code><em>Detailed DNS</em></h3>
+<p>Detailed DNS query.</p>
+<pre><code>$ dig +short google.com</code></pre>
+<p class="see"><b>Should see</b>142.250.x.x</p>
+</div>
+<div class="cmd">
+<h3><code>ssh</code><em>Remote Login</em></h3>
+<p>Logs in to remote server.</p>
+<pre><code>$ ssh -i ~/.ssh/id_rsa ubuntu@192.168.1.100</code></pre>
+<p class="see"><b>Should see</b>Welcome to Ubuntu</p>
+</div>
+<div class="cmd">
+<h3><code>hostname -I</code><em>Your IP</em></h3>
+<p>Shows your IP(s).</p>
+<pre><code>$ hostname -I</code></pre>
+<p class="see"><b>Should see</b>172.17.0.2</p>
+</div>
+<div class="cmd">
+<h3><code>cat /etc/hosts</code><em>Hosts File</em></h3>
+<p>Maps names to IPs.</p>
+<pre><code>$ cat /etc/hosts</code></pre>
+<p class="see"><b>Should see</b>127.0.0.1 localhost</p>
+</div>
+<h2 id="walkthrough">Walkthrough, in order</h2><ol>
+<li>1. hostname -I &amp;&amp; ip addr → Your IP.</li>
+<li>2. ping -c 4 google.com → If it says blocked / 100% packet loss in Codespaces, do NOT panic. ICMP is often blocked</li>
+<li>here. Check with curl -I https://example.com instead.</li>
+<li>3. ss -tuln | grep 80 → Is Nginx listening on 80?</li>
+<li>4. curl -I http://localhost → HTTP 200 OK if Nginx is up.</li>
+</ol>
+<h2 id="troubleshooting">Three beginner errors</h2><ol>
+<li><strong>ping</strong>: Name or service not known: DNS problem. Fix: nslookup google.com, check cat /etc/resolv.conf.</li>
+<li><strong>ping fails but curl works</strong>: Normal in Codespaces. Fix: ICMP is blocked, use curl -I as your real test.</li>
+<li><strong>curl</strong>: Connection refused: App not running or wrong port. Fix: Check ss -tuln, start service.</li>
+</ol>
+<h2 id="practice">Practice task</h2><p>Check your IP, try ping google.com (4 packets), then check with curl -I. If ping is blocked, write down that curl worked. Check port 80 with ss, curl localhost. Write outputs.</p>
+<h2 id="quiz">Quiz</h2>
+<div class="q"><b>Question</b><p>What does ss -tuln show you?</p></div><details><summary>Show the answer</summary>
+<p><strong>Answer:</strong> Which ports are listening, on which IPs — so you know if Nginx is actually listening on 80.</p>
+<p><strong>Why the others are wrong:</strong> ping shows reachability, not ports. curl shows HTTP response, not all ports.</p>
+</details>
+<nav class="pager"><a href="06-service-management-in-codespaces.html">← Lesson 6: Service Management in Codespaces</a><a href="08-disk-storage-memory.html" style="text-align:right">Lesson 8: Disk, Storage &amp; Memory →</a></nav>
+</div></main>
+<footer class="site"><div class="wrap">
+  <span>© 2026 Coraxshift DevOps Academy · Built by Nkechi Anna Ahanonye</span>
+  <span><a href="https://github.com/coraxshift-academy/coraxshift-devops-academy">Course repository</a> · <a href="https://www.linkedin.com/in/nkechiahanonye">LinkedIn</a></span>
+</div></footer>
+</body>
+</html>

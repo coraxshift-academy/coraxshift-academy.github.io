@@ -1,0 +1,206 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 3: Permissions, Ownership &amp; Special Permissions · Coraxshift DevOps Academy</title>
+<meta name="description" content="Permission = who can read, write, and run a file. In Linux, 3 numbers control it: owner, group, others. Special bits add extra rules for shared folders.">
+<link rel="canonical" href="https://coraxshift-academy.github.io/free/linux/lessons/03-permissions-ownership-special-permissions.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lesson 3: Permissions, Ownership &amp; Special Permissions · Coraxshift DevOps Academy">
+<meta property="og:description" content="Permission = who can read, write, and run a file. In Linux, 3 numbers control it: owner, group, others. Special bits add extra rules for shared folders.">
+<meta property="og:url" content="https://coraxshift-academy.github.io/free/linux/lessons/03-permissions-ownership-special-permissions.html">
+<meta property="og:site_name" content="Coraxshift DevOps Academy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Nkechi Anna Ahanonye">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Coraxshift DevOps Academy",
+   "item": "https://coraxshift-academy.github.io/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Free Linux lessons",
+   "item": "https://coraxshift-academy.github.io/free/linux/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Lesson 3: Permissions, Ownership & Special Permissions",
+   "item": "https://coraxshift-academy.github.io/free/linux/lessons/03-permissions-ownership-special-permissions.html"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Lesson 3: Permissions, Ownership & Special Permissions",
+ "description": "Permission = who can read, write, and run a file. In Linux, 3 numbers control it: owner, group, others. Special bits add extra rules for shared folders.",
+ "url": "https://coraxshift-academy.github.io/free/linux/lessons/03-permissions-ownership-special-permissions.html",
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://coraxshift-academy.github.io/free/linux/lessons/03-permissions-ownership-special-permissions.html"
+ },
+ "datePublished": "2026-12-09",
+ "dateModified": "2026-12-09",
+ "inLanguage": "en",
+ "timeRequired": "PT15M",
+ "educationalLevel": "Beginner",
+ "proficiencyLevel": "Beginner",
+ "teaches": [
+  "ls -l",
+  "chmod 755",
+  "chmod 644",
+  "chmod +x",
+  "chown",
+  "chgrp",
+  "umask",
+  "chmod u+s",
+  "chmod g+s",
+  "chmod +t",
+  "ls -ld",
+  "stat -c %a"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Nkechi Anna Ahanonye",
+  "url": "https://www.linkedin.com/in/nkechiahanonye",
+  "jobTitle": "Cloud & DevOps Engineer"
+ },
+ "publisher": {
+  "@type": "EducationalOrganization",
+  "name": "Coraxshift DevOps Academy",
+  "url": "https://coraxshift-academy.github.io/index.html"
+ },
+ "isPartOf": {
+  "@type": "Course",
+  "name": "Free preview: Linux",
+  "url": "https://coraxshift-academy.github.io/free/linux/index.html"
+ },
+ "about": {
+  "@type": "Thing",
+  "name": "Linux command line"
+ }
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="brand"><b>Coraxshift</b><span>DevOps Academy</span></div>
+  <a href="../../../index.html">Academy home</a>
+</div></header>
+<main><div class="wrap">
+<nav class="crumbs"><a href="../../../index.html">Academy</a> › <a href="../index.html">Free Linux lessons</a> › Lesson 3</nav>
+<h1>Lesson 3: Permissions, Ownership &amp; Special Permissions</h1>
+<div class="meta"><span>Beginner</span><span>about 15 minutes</span><span>12 commands</span><span>Lesson 3 of 12</span></div>
+<div class="def"><b>Definition first</b>Permission = who can read, write, and run a file. In Linux, 3 numbers control it: owner, group, others. Special bits add extra rules for shared folders and programs.</div>
+<div class="note"><b>Where to run this:</b> Codespaces (Ubuntu). You own files in /workspaces. Use sudo only when you must.</div>
+<nav class="toc"><div>On this page</div><ol><li><a href="#commands">Command reference</a></li><li><a href="#walkthrough">Walkthrough</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#practice">Practice task</a></li><li><a href="#quiz">Quiz</a></li></ol></nav>
+<h2 id="commands">Command reference</h2>
+<div class="cmd">
+<h3><code>ls -l</code><em>See Permissions</em></h3>
+<p>Shows rwx for owner/group/others.</p>
+<pre><code>$ ls -l script.sh</code></pre>
+<p class="see"><b>Should see</b>-rwxr-xr-x 1 codespace script.sh</p>
+</div>
+<div class="cmd">
+<h3><code>chmod 755</code><em>Set Permissions</em></h3>
+<p>755 = owner rwx, others rx.</p>
+<pre><code>$ chmod 755 script.sh</code></pre>
+<p class="see"><b>Should see</b>-rwxr-xr-x script.sh</p>
+</div>
+<div class="cmd">
+<h3><code>chmod 644</code><em>File Permissions</em></h3>
+<p>644 = owner rw, others r.</p>
+<pre><code>$ chmod 644 app.log</code></pre>
+<p class="see"><b>Should see</b>-rw-r--r-- app.log</p>
+</div>
+<div class="cmd">
+<h3><code>chmod +x</code><em>Make Executable</em></h3>
+<p>Adds execute permission.</p>
+<pre><code>$ chmod +x deploy.sh</code></pre>
+<p class="see"><b>Should see</b>-rwxr-xr-x deploy.sh</p>
+</div>
+<div class="cmd">
+<h3><code>chown</code><em>Change Owner</em></h3>
+<p>Changes owner (needs sudo).</p>
+<pre><code>$ sudo chown codespace:devops app.log</code></pre>
+<p class="see"><b>Should see</b>Owner = codespace</p>
+</div>
+<div class="cmd">
+<h3><code>chgrp</code><em>Change Group</em></h3>
+<p>Changes group.</p>
+<pre><code>$ sudo chgrp devops app.log</code></pre>
+<p class="see"><b>Should see</b>Group = devops</p>
+</div>
+<div class="cmd">
+<h3><code>umask</code><em>Default Permissions</em></h3>
+<p>Sets default for new files.</p>
+<pre><code>$ umask</code></pre>
+<p class="see"><b>Should see</b>0022</p>
+</div>
+<div class="cmd">
+<h3><code>chmod u+s</code><em>setuid (4000)</em></h3>
+<p>Runs as file owner, not caller.</p>
+<pre><code>$ chmod 4755 app</code></pre>
+<p class="see"><b>Should see</b>-rwsr-xr-x app</p>
+</div>
+<div class="cmd">
+<h3><code>chmod g+s</code><em>setgid (2000)</em></h3>
+<p>New files inherit group of folder.</p>
+<pre><code>$ chmod 2775 shared/</code></pre>
+<p class="see"><b>Should see</b>drwxrwsr-x shared/</p>
+</div>
+<div class="cmd">
+<h3><code>chmod +t</code><em>Sticky Bit (1000)</em></h3>
+<p>Only owner can delete in shared folder.</p>
+<pre><code>$ chmod 1777 /tmp/shared</code></pre>
+<p class="see"><b>Should see</b>drwxrwxrwt /tmp/shared</p>
+</div>
+<div class="cmd">
+<h3><code>ls -ld</code><em>Check Folder Permissions</em></h3>
+<p>Shows folder permissions.</p>
+<pre><code>$ ls -ld /tmp/shared</code></pre>
+<p class="see"><b>Should see</b>drwxrwxrwt /tmp/shared</p>
+</div>
+<div class="cmd">
+<h3><code>stat -c %a</code><em>Show Octal</em></h3>
+<p>Shows numeric permissions.</p>
+<pre><code>$ stat -c %a script.sh</code></pre>
+<p class="see"><b>Should see</b>755</p>
+</div>
+<h2 id="walkthrough">Walkthrough, in order</h2><ol>
+<li>1. touch deploy.sh &amp;&amp; ls -l deploy.sh → -rw-r--r-- (no x).</li>
+<li>2. chmod +x deploy.sh &amp;&amp; ls -l deploy.sh → -rwxr-xr-x.</li>
+<li>3. chmod 644 app.log &amp;&amp; stat -c %a app.log → 644.</li>
+<li>4. mkdir -p /tmp/shared &amp;&amp; chmod 1777 /tmp/shared &amp;&amp; ls -ld /tmp/shared → drwxrwxrwt.</li>
+</ol>
+<h2 id="troubleshooting">Three beginner errors</h2><ol>
+<li><strong>Permission denied on ./script.sh</strong>: No x. Fix: chmod +x script.sh.</li>
+<li><strong>chown</strong>: Operation not permitted: You need sudo. Fix: sudo chown or work in your own folder.</li>
+<li><strong>Confusing 755 vs 644</strong>: 755 for scripts/folders (needs x to enter/run), 644 for files (read only).</li>
+</ol>
+<h2 id="practice">Practice task</h2><p>Make deploy.sh executable, verify with ls -l, then run ./deploy.sh. If it says permission denied, what did you forget?</p>
+<h2 id="quiz">Quiz</h2>
+<div class="q"><b>Question</b><p>What does chmod 755 mean?</p></div><details><summary>Show the answer</summary>
+<p><strong>Answer:</strong> Owner rwx, Group rx, Others rx.</p>
+<p><strong>Why the others are wrong:</strong> 755 is not 644 (rw-r--r--). Owner gets 7 = rwx, not just rw.</p>
+</details>
+<nav class="pager"><a href="02-files-logs-text-processing.html">← Lesson 2: Files, Logs &amp; Text Processing</a><a href="04-users-groups-sudo.html" style="text-align:right">Lesson 4: Users, Groups &amp; Sudo →</a></nav>
+</div></main>
+<footer class="site"><div class="wrap">
+  <span>© 2026 Coraxshift DevOps Academy · Built by Nkechi Anna Ahanonye</span>
+  <span><a href="https://github.com/coraxshift-academy/coraxshift-devops-academy">Course repository</a> · <a href="https://www.linkedin.com/in/nkechiahanonye">LinkedIn</a></span>
+</div></footer>
+</body>
+</html>

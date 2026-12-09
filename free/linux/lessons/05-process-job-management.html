@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 5: Process &amp; Job Management · Coraxshift DevOps Academy</title>
+<meta name="description" content="Process = a running program. Job = a process you started in your terminal and can pause, resume, or send to background.">
+<link rel="canonical" href="https://coraxshift-academy.github.io/free/linux/lessons/05-process-job-management.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lesson 5: Process &amp; Job Management · Coraxshift DevOps Academy">
+<meta property="og:description" content="Process = a running program. Job = a process you started in your terminal and can pause, resume, or send to background.">
+<meta property="og:url" content="https://coraxshift-academy.github.io/free/linux/lessons/05-process-job-management.html">
+<meta property="og:site_name" content="Coraxshift DevOps Academy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Nkechi Anna Ahanonye">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Coraxshift DevOps Academy",
+   "item": "https://coraxshift-academy.github.io/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Free Linux lessons",
+   "item": "https://coraxshift-academy.github.io/free/linux/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Lesson 5: Process & Job Management",
+   "item": "https://coraxshift-academy.github.io/free/linux/lessons/05-process-job-management.html"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Lesson 5: Process & Job Management",
+ "description": "Process = a running program. Job = a process you started in your terminal and can pause, resume, or send to background.",
+ "url": "https://coraxshift-academy.github.io/free/linux/lessons/05-process-job-management.html",
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://coraxshift-academy.github.io/free/linux/lessons/05-process-job-management.html"
+ },
+ "datePublished": "2026-12-09",
+ "dateModified": "2026-12-09",
+ "inLanguage": "en",
+ "timeRequired": "PT15M",
+ "educationalLevel": "Beginner",
+ "proficiencyLevel": "Beginner",
+ "teaches": [
+  "ps aux",
+  "ps -ef",
+  "top",
+  "htop",
+  "jobs",
+  "bg",
+  "fg",
+  "kill PID",
+  "kill -9 PID",
+  "pkill",
+  "pgrep",
+  "nice",
+  "free -h",
+  "uptime"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Nkechi Anna Ahanonye",
+  "url": "https://www.linkedin.com/in/nkechiahanonye",
+  "jobTitle": "Cloud & DevOps Engineer"
+ },
+ "publisher": {
+  "@type": "EducationalOrganization",
+  "name": "Coraxshift DevOps Academy",
+  "url": "https://coraxshift-academy.github.io/index.html"
+ },
+ "isPartOf": {
+  "@type": "Course",
+  "name": "Free preview: Linux",
+  "url": "https://coraxshift-academy.github.io/free/linux/index.html"
+ },
+ "about": {
+  "@type": "Thing",
+  "name": "Linux command line"
+ }
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="brand"><b>Coraxshift</b><span>DevOps Academy</span></div>
+  <a href="../../../index.html">Academy home</a>
+</div></header>
+<main><div class="wrap">
+<nav class="crumbs"><a href="../../../index.html">Academy</a> › <a href="../index.html">Free Linux lessons</a> › Lesson 5</nav>
+<h1>Lesson 5: Process &amp; Job Management</h1>
+<div class="meta"><span>Beginner</span><span>about 15 minutes</span><span>14 commands</span><span>Lesson 5 of 12</span></div>
+<div class="def"><b>Definition first</b>Process = a running program. Job = a process you started in your terminal and can pause, resume, or send to background.</div>
+<div class="note"><b>Where to run this:</b> Codespaces (Ubuntu). Use ps, top, htop to see processes. Use kill only on your own test processes.</div>
+<nav class="toc"><div>On this page</div><ol><li><a href="#commands">Command reference</a></li><li><a href="#walkthrough">Walkthrough</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#practice">Practice task</a></li><li><a href="#quiz">Quiz</a></li></ol></nav>
+<h2 id="commands">Command reference</h2>
+<div class="cmd">
+<h3><code>ps aux</code><em>List Processes</em></h3>
+<p>Lists all processes.</p>
+<pre><code>$ ps aux | grep nginx</code></pre>
+<p class="see"><b>Should see</b>nginx worker process</p>
+</div>
+<div class="cmd">
+<h3><code>ps -ef</code><em>List with Full Info</em></h3>
+<p>Lists with parent PID.</p>
+<pre><code>$ ps -ef | grep python</code></pre>
+<p class="see"><b>Should see</b>python app.py</p>
+</div>
+<div class="cmd">
+<h3><code>top</code><em>Live Monitor</em></h3>
+<p>Live CPU + memory.</p>
+<pre><code>$ top</code></pre>
+<p class="see"><b>Should see</b>(live table, q to quit)</p>
+</div>
+<div class="cmd">
+<h3><code>htop</code><em>Interactive Monitor</em></h3>
+<p>Colourful, easier top.</p>
+<pre><code>$ htop</code></pre>
+<p class="see"><b>Should see</b>(interactive)</p>
+</div>
+<div class="cmd">
+<h3><code>jobs</code><em>List Jobs</em></h3>
+<p>Lists jobs in this terminal.</p>
+<pre><code>$ jobs</code></pre>
+<p class="see"><b>Should see</b>[1]+ Running sleep 100</p>
+</div>
+<div class="cmd">
+<h3><code>bg</code><em>Background Job</em></h3>
+<p>Resumes paused job in background.</p>
+<pre><code>$ bg %1</code></pre>
+<p class="see"><b>Should see</b>Job 1 in background</p>
+</div>
+<div class="cmd">
+<h3><code>fg</code><em>Foreground Job</em></h3>
+<p>Brings job to foreground. Pauses current job. Stops current job.</p>
+<pre><code>$ fg %1</code></pre>
+<p class="see"><b>Should see</b>^C</p>
+</div>
+<div class="cmd">
+<h3><code>kill PID</code><em>Stop by PID</em></h3>
+<p>Stops process by ID.</p>
+<pre><code>$ kill 1234</code></pre>
+<p class="see"><b>Should see</b>Process 1234 stopped</p>
+</div>
+<div class="cmd">
+<h3><code>kill -9 PID</code><em>Force Kill</em></h3>
+<p>Forces stop. Last resort.</p>
+<pre><code>$ kill -9 1234</code></pre>
+<p class="see"><b>Should see</b>Process killed</p>
+</div>
+<div class="cmd">
+<h3><code>pkill</code><em>Kill by Name</em></h3>
+<p>Stops by name.</p>
+<pre><code>$ pkill nginx</code></pre>
+<p class="see"><b>Should see</b>Nginx stopped</p>
+</div>
+<div class="cmd">
+<h3><code>pgrep</code><em>Find PID by Name</em></h3>
+<p>Gets PID by name.</p>
+<pre><code>$ pgrep nginx</code></pre>
+<p class="see"><b>Should see</b>1234</p>
+</div>
+<div class="cmd">
+<h3><code>nice</code><em>Start with Priority</em></h3>
+<p>Starts with CPU priority.</p>
+<pre><code>$ nice -n 10 tar -czf backup.tar.gz /data</code></pre>
+<p class="see"><b>Should see</b>Runs with lower priority</p>
+</div>
+<div class="cmd">
+<h3><code>free -h</code><em>Memory</em></h3>
+<p>Shows RAM + Swap.</p>
+<pre><code>$ free -h</code></pre>
+<p class="see"><b>Should see</b>Mem: 7.6G 2.3G</p>
+</div>
+<div class="cmd">
+<h3><code>uptime</code><em>Uptime + Load</em></h3>
+<p>Shows how long + load.</p>
+<pre><code>$ uptime</code></pre>
+<p class="see"><b>Should see</b>up 5 days, load 0.12</p>
+</div>
+<h2 id="walkthrough">Walkthrough, in order</h2><ol>
+<li>1. sleep 100 &amp; → Runs in background, shows [1] + PID.</li>
+<li>2. jobs &amp;&amp; ps aux | grep sleep → See your job.</li>
+<li>3. kill %1 → Stops job 1.</li>
+<li>4. ps aux | grep sleep → Should be gone.</li>
+</ol>
+<h2 id="troubleshooting">Three beginner errors</h2><ol>
+<li><strong>kill</strong>: No such process: PID already gone. Fix: ps aux | grep name to get fresh PID.</li>
+<li><strong>kill does nothing</strong>: Process ignoring. Fix: Only then kill -9, never first.</li>
+<li><strong>top won't quit</strong>: You pressed wrong key. Fix: Press q.</li>
+</ol>
+<h2 id="practice">Practice task</h2><p>Start sleep 100 in background, list jobs, kill it, verify it is gone. Write the 4 commands.</p>
+<h2 id="quiz">Quiz</h2>
+<div class="q"><b>Question</b><p>When should you use kill -9?</p></div><details><summary>Show the answer</summary>
+<p><strong>Answer:</strong> Only as last resort, after normal kill fails — it does not let the process clean up.</p>
+<p><strong>Why the others are wrong:</strong> -9 first can corrupt files. Normal kill (-15) is graceful.</p>
+</details>
+<nav class="pager"><a href="04-users-groups-sudo.html">← Lesson 4: Users, Groups &amp; Sudo</a><a href="06-service-management-in-codespaces.html" style="text-align:right">Lesson 6: Service Management in Codespaces →</a></nav>
+</div></main>
+<footer class="site"><div class="wrap">
+  <span>© 2026 Coraxshift DevOps Academy · Built by Nkechi Anna Ahanonye</span>
+  <span><a href="https://github.com/coraxshift-academy/coraxshift-devops-academy">Course repository</a> · <a href="https://www.linkedin.com/in/nkechiahanonye">LinkedIn</a></span>
+</div></footer>
+</body>
+</html>

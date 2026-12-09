@@ -1,0 +1,220 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 9: Package Management · Coraxshift DevOps Academy</title>
+<meta name="description" content="Package manager = installs, updates, removes software safely, with dependencies. Ubuntu uses apt/dpkg. RHEL uses dnf/yum/rpm.">
+<link rel="canonical" href="https://coraxshift-academy.github.io/free/linux/lessons/09-package-management.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lesson 9: Package Management · Coraxshift DevOps Academy">
+<meta property="og:description" content="Package manager = installs, updates, removes software safely, with dependencies. Ubuntu uses apt/dpkg. RHEL uses dnf/yum/rpm.">
+<meta property="og:url" content="https://coraxshift-academy.github.io/free/linux/lessons/09-package-management.html">
+<meta property="og:site_name" content="Coraxshift DevOps Academy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Nkechi Anna Ahanonye">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Coraxshift DevOps Academy",
+   "item": "https://coraxshift-academy.github.io/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Free Linux lessons",
+   "item": "https://coraxshift-academy.github.io/free/linux/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Lesson 9: Package Management",
+   "item": "https://coraxshift-academy.github.io/free/linux/lessons/09-package-management.html"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Lesson 9: Package Management",
+ "description": "Package manager = installs, updates, removes software safely, with dependencies. Ubuntu uses apt/dpkg. RHEL uses dnf/yum/rpm.",
+ "url": "https://coraxshift-academy.github.io/free/linux/lessons/09-package-management.html",
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://coraxshift-academy.github.io/free/linux/lessons/09-package-management.html"
+ },
+ "datePublished": "2026-12-09",
+ "dateModified": "2026-12-09",
+ "inLanguage": "en",
+ "timeRequired": "PT15M",
+ "educationalLevel": "Beginner",
+ "proficiencyLevel": "Beginner",
+ "teaches": [
+  "apt update",
+  "apt install",
+  "apt remove",
+  "apt purge",
+  "apt upgrade",
+  "dpkg -l",
+  "dpkg -i",
+  "dnf install",
+  "yum install",
+  "rpm -ivh",
+  "rpm -qa",
+  "which",
+  "apt search",
+  "apt show"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Nkechi Anna Ahanonye",
+  "url": "https://www.linkedin.com/in/nkechiahanonye",
+  "jobTitle": "Cloud & DevOps Engineer"
+ },
+ "publisher": {
+  "@type": "EducationalOrganization",
+  "name": "Coraxshift DevOps Academy",
+  "url": "https://coraxshift-academy.github.io/index.html"
+ },
+ "isPartOf": {
+  "@type": "Course",
+  "name": "Free preview: Linux",
+  "url": "https://coraxshift-academy.github.io/free/linux/index.html"
+ },
+ "about": {
+  "@type": "Thing",
+  "name": "Linux command line"
+ }
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="brand"><b>Coraxshift</b><span>DevOps Academy</span></div>
+  <a href="../../../index.html">Academy home</a>
+</div></header>
+<main><div class="wrap">
+<nav class="crumbs"><a href="../../../index.html">Academy</a> › <a href="../index.html">Free Linux lessons</a> › Lesson 9</nav>
+<h1>Lesson 9: Package Management</h1>
+<div class="meta"><span>Beginner</span><span>about 15 minutes</span><span>14 commands</span><span>Lesson 9 of 12</span></div>
+<div class="def"><b>Definition first</b>Package manager = installs, updates, removes software safely, with dependencies. Ubuntu uses apt/dpkg. RHEL uses dnf/yum/rpm.</div>
+<div class="note"><b>Where to run this:</b> Codespaces (Ubuntu): Use apt + dpkg. On RHEL/Fedora VM: Use dnf + rpm. Never mix managers on same system.</div>
+<nav class="toc"><div>On this page</div><ol><li><a href="#commands">Command reference</a></li><li><a href="#walkthrough">Walkthrough</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#practice">Practice task</a></li><li><a href="#quiz">Quiz</a></li></ol></nav>
+<h2 id="commands">Command reference</h2>
+<div class="cmd">
+<h3><code>apt update</code><em>Update List</em></h3>
+<p>Updates list of available packages.</p>
+<pre><code>$ sudo apt update</code></pre>
+<p class="see"><b>Should see</b>Hit: http://archive.ubuntu.com</p>
+</div>
+<div class="cmd">
+<h3><code>apt install</code><em>Install Package</em></h3>
+<p>Installs package.</p>
+<pre><code>$ sudo apt install nginx</code></pre>
+<p class="see"><b>Should see</b>Setting up nginx</p>
+</div>
+<div class="cmd">
+<h3><code>apt remove</code><em>Remove Package</em></h3>
+<p>Removes package, keeps config.</p>
+<pre><code>$ sudo apt remove nginx</code></pre>
+<p class="see"><b>Should see</b>Removing nginx</p>
+</div>
+<div class="cmd">
+<h3><code>apt purge</code><em>Remove + Config</em></h3>
+<p>Removes package + config.</p>
+<pre><code>$ sudo apt purge nginx</code></pre>
+<p class="see"><b>Should see</b>Purging nginx</p>
+</div>
+<div class="cmd">
+<h3><code>apt upgrade</code><em>Upgrade Packages</em></h3>
+<p>Upgrades installed packages.</p>
+<pre><code>$ sudo apt upgrade</code></pre>
+<p class="see"><b>Should see</b>Upgrading...</p>
+</div>
+<div class="cmd">
+<h3><code>dpkg -l</code><em>List .deb Packages</em></h3>
+<p>Lists installed .deb packages.</p>
+<pre><code>$ dpkg -l | grep nginx</code></pre>
+<p class="see"><b>Should see</b>ii nginx 1.24.0</p>
+</div>
+<div class="cmd">
+<h3><code>dpkg -i</code><em>Install .deb File</em></h3>
+<p>Installs a .deb file.</p>
+<pre><code>$ sudo dpkg -i nginx.deb</code></pre>
+<p class="see"><b>Should see</b>Setting up nginx</p>
+</div>
+<div class="cmd">
+<h3><code>dnf install</code><em>Install (RHEL 8+)</em></h3>
+<p>Installs on RHEL/Fedora.</p>
+<pre><code>$ sudo dnf install nginx</code></pre>
+<p class="see"><b>Should see</b>Installed nginx</p>
+</div>
+<div class="cmd">
+<h3><code>yum install</code><em>Install (Older RHEL)</em></h3>
+<p>Installs on older RHEL/CentOS.</p>
+<pre><code>$ sudo yum install httpd</code></pre>
+<p class="see"><b>Should see</b>Installed httpd</p>
+</div>
+<div class="cmd">
+<h3><code>rpm -ivh</code><em>Install .rpm File</em></h3>
+<p>Installs .rpm file.</p>
+<pre><code>$ sudo rpm -ivh nginx-1.24.0.rpm</code></pre>
+<p class="see"><b>Should see</b>Preparing... Installing</p>
+</div>
+<div class="cmd">
+<h3><code>rpm -qa</code><em>List .rpm Packages</em></h3>
+<p>Lists installed .rpm.</p>
+<pre><code>$ rpm -qa | grep nginx</code></pre>
+<p class="see"><b>Should see</b>nginx-1.24.0</p>
+</div>
+<div class="cmd">
+<h3><code>which</code><em>Where is Command?</em></h3>
+<p>Shows where command lives.</p>
+<pre><code>$ which nginx</code></pre>
+<p class="see"><b>Should see</b>/usr/sbin/nginx</p>
+</div>
+<div class="cmd">
+<h3><code>apt search</code><em>Search Package</em></h3>
+<p>Searches for package.</p>
+<pre><code>$ apt search nginx</code></pre>
+<p class="see"><b>Should see</b>nginx - small web server</p>
+</div>
+<div class="cmd">
+<h3><code>apt show</code><em>Package Details</em></h3>
+<p>Shows details.</p>
+<pre><code>$ apt show nginx</code></pre>
+<p class="see"><b>Should see</b>Version: 1.24.0</p>
+</div>
+<h2 id="walkthrough">Walkthrough, in order</h2><ol>
+<li>1. sudo apt update → Updates list.</li>
+<li>2. sudo apt install -y tree → Installs tree.</li>
+<li>3. which tree &amp;&amp; dpkg -l | grep tree → Verify it installed.</li>
+<li>4. tree --version → Shows version.</li>
+</ol>
+<h2 id="troubleshooting">Three beginner errors</h2><ol>
+<li><strong>apt</strong>: Unable to locate package: List not updated or name wrong. Fix: sudo apt update, then apt search name.</li>
+<li><strong>dpkg</strong>: dependency problems: Missing deps. Fix: sudo apt -f install.</li>
+<li><strong>Permission denied</strong>: Need sudo. Fix: sudo apt, not apt alone for install.</li>
+</ol>
+<h2 id="practice">Practice task</h2><p>Install tree with apt, verify with which + dpkg -l, then run tree on coraxreads. Write the version.</p>
+<h2 id="quiz">Quiz</h2>
+<div class="q"><b>Question</b><p>Why do you run apt update before apt install?</p></div><details><summary>Show the answer</summary>
+<p><strong>Answer:</strong> Because update refreshes the list of available packages and versions, so install finds the right one.</p>
+<p><strong>Why the others are wrong:</strong> upgrade upgrades installed packages, not the list. install without update may say not found.</p>
+</details>
+<nav class="pager"><a href="08-disk-storage-memory.html">← Lesson 8: Disk, Storage &amp; Memory</a><a href="10-archiving-compression-remote-transfer.html" style="text-align:right">Lesson 10: Archiving, Compression &amp; Remote Transfer →</a></nav>
+</div></main>
+<footer class="site"><div class="wrap">
+  <span>© 2026 Coraxshift DevOps Academy · Built by Nkechi Anna Ahanonye</span>
+  <span><a href="https://github.com/coraxshift-academy/coraxshift-devops-academy">Course repository</a> · <a href="https://www.linkedin.com/in/nkechiahanonye">LinkedIn</a></span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,249 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 12: Advanced DevOps &amp; Troubleshooting · Coraxshift DevOps Academy</title>
+<meta name="description" content="Troubleshooting = structured fix: Identify → Diagnose → Fix → Verify. Do NOT restart blindly. Check logs first, then ports, disk, memory, service.">
+<link rel="canonical" href="https://coraxshift-academy.github.io/free/linux/lessons/12-advanced-devops-troubleshooting.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lesson 12: Advanced DevOps &amp; Troubleshooting · Coraxshift DevOps Academy">
+<meta property="og:description" content="Troubleshooting = structured fix: Identify → Diagnose → Fix → Verify. Do NOT restart blindly. Check logs first, then ports, disk, memory, service.">
+<meta property="og:url" content="https://coraxshift-academy.github.io/free/linux/lessons/12-advanced-devops-troubleshooting.html">
+<meta property="og:site_name" content="Coraxshift DevOps Academy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Nkechi Anna Ahanonye">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Coraxshift DevOps Academy",
+   "item": "https://coraxshift-academy.github.io/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Free Linux lessons",
+   "item": "https://coraxshift-academy.github.io/free/linux/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Lesson 12: Advanced DevOps & Troubleshooting",
+   "item": "https://coraxshift-academy.github.io/free/linux/lessons/12-advanced-devops-troubleshooting.html"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Lesson 12: Advanced DevOps & Troubleshooting",
+ "description": "Troubleshooting = structured fix: Identify → Diagnose → Fix → Verify. Do NOT restart blindly. Check logs first, then ports, disk, memory, service.",
+ "url": "https://coraxshift-academy.github.io/free/linux/lessons/12-advanced-devops-troubleshooting.html",
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://coraxshift-academy.github.io/free/linux/lessons/12-advanced-devops-troubleshooting.html"
+ },
+ "datePublished": "2026-12-09",
+ "dateModified": "2026-12-09",
+ "inLanguage": "en",
+ "timeRequired": "PT15M",
+ "educationalLevel": "Beginner",
+ "proficiencyLevel": "Beginner",
+ "teaches": [
+  "journalctl -xe",
+  "tail -f /var/log/syslog",
+  "grep -i 'error'",
+  "lsof -i :8080",
+  "ss -tulnp",
+  "sar -u 1 5",
+  "iotop",
+  "strace -p PID",
+  "ps aux --sort=-%mem",
+  "ps aux --sort=-%cpu",
+  "du -h --max-depth=1",
+  "docker ps",
+  "docker logs",
+  "kubectl get pods -A",
+  "kubectl logs",
+  "kubectl describe pod"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Nkechi Anna Ahanonye",
+  "url": "https://www.linkedin.com/in/nkechiahanonye",
+  "jobTitle": "Cloud & DevOps Engineer"
+ },
+ "publisher": {
+  "@type": "EducationalOrganization",
+  "name": "Coraxshift DevOps Academy",
+  "url": "https://coraxshift-academy.github.io/index.html"
+ },
+ "isPartOf": {
+  "@type": "Course",
+  "name": "Free preview: Linux",
+  "url": "https://coraxshift-academy.github.io/free/linux/index.html"
+ },
+ "about": {
+  "@type": "Thing",
+  "name": "Linux command line"
+ }
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="brand"><b>Coraxshift</b><span>DevOps Academy</span></div>
+  <a href="../../../index.html">Academy home</a>
+</div></header>
+<main><div class="wrap">
+<nav class="crumbs"><a href="../../../index.html">Academy</a> › <a href="../index.html">Free Linux lessons</a> › Lesson 12</nav>
+<h1>Lesson 12: Advanced DevOps &amp; Troubleshooting</h1>
+<div class="meta"><span>Beginner</span><span>about 15 minutes</span><span>16 commands</span><span>Lesson 12 of 12</span></div>
+<div class="def"><b>Definition first</b>Troubleshooting = structured fix: Identify → Diagnose → Fix → Verify. Do NOT restart blindly. Check logs first, then ports, disk, memory, service.</div>
+<div class="note"><b>Where to run this:</b> Codespaces (Ubuntu) + Real VM. Use journalctl, lsof, sar, strace only when you need them. In Codespaces, some systemd tools will error — use service + logs. Docker and Kubernetes are later courses, not in a bare Codespace.</div>
+<nav class="toc"><div>On this page</div><ol><li><a href="#commands">Command reference</a></li><li><a href="#walkthrough">Walkthrough</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#practice">Practice task</a></li><li><a href="#quiz">Quiz</a></li></ol></nav>
+<h2 id="commands">Command reference</h2>
+<div class="cmd">
+<h3><code>journalctl -xe</code><em>Detailed Logs</em></h3>
+<p>Shows detailed system logs.</p>
+<pre><code>$ journalctl -xe</code></pre>
+<p class="see"><b>Should see</b>Recent errors + context</p>
+</div>
+<div class="cmd">
+<h3><code>tail -f /var/log/syslog</code><em>Follow System Log</em></h3>
+<p>Follows system log live.</p>
+<pre><code>$ tail -f /var/log/syslog</code></pre>
+<p class="see"><b>Should see</b>New log lines</p>
+</div>
+<div class="cmd">
+<h3><code>grep -i 'error'</code><em>Find Errors</em></h3>
+<p>Finds error lines.</p>
+<pre><code>$ grep -i 'error' /var/log/syslog</code></pre>
+<p class="see"><b>Should see</b>error lines</p>
+</div>
+<div class="cmd">
+<h3><code>lsof -i :8080</code><em>Who Uses Port?</em></h3>
+<p>Shows process using port.</p>
+<pre><code>$ sudo lsof -i :8080</code></pre>
+<p class="see"><b>Should see</b>nginx 1234 ... :8080</p>
+</div>
+<div class="cmd">
+<h3><code>ss -tulnp</code><em>Ports + Process</em></h3>
+<p>Shows ports + process.</p>
+<pre><code>$ ss -tulnp</code></pre>
+<p class="see"><b>Should see</b>tcp 0.0.0.0:80 nginx</p>
+</div>
+<div class="cmd">
+<h3><code>sar -u 1 5</code><em>CPU Report - Needs Install</em></h3>
+<p>Install first: sudo apt install -y sysstat</p>
+<pre><code>$ sar -u 1 5</code></pre>
+<p class="see"><b>Should see</b>%user %system %idle</p>
+</div>
+<div class="cmd">
+<h3><code>iotop</code><em>Disk I/O Live - Needs Install</em></h3>
+<p>Install first: sudo apt install -y iotop</p>
+<pre><code>$ sudo iotop</code></pre>
+<p class="see"><b>Should see</b>(live table)</p>
+</div>
+<div class="cmd">
+<h3><code>strace -p PID</code><em>Trace System Calls</em></h3>
+<p>Traces calls of a process.</p>
+<pre><code>$ sudo strace -p 1234</code></pre>
+<p class="see"><b>Should see</b>read(3, ...) = 0</p>
+</div>
+<div class="cmd">
+<h3><code>ps aux --sort=-%mem</code><em>Top Memory</em></h3>
+<p>Top 5 memory users.</p>
+<pre><code>$ ps aux --sort=-%mem | head -5</code></pre>
+<p class="see"><b>Should see</b>Top 5 by memory</p>
+</div>
+<div class="cmd">
+<h3><code>ps aux --sort=-%cpu</code><em>Top CPU</em></h3>
+<p>Top 5 CPU users.</p>
+<pre><code>$ ps aux --sort=-%cpu | head -5</code></pre>
+<p class="see"><b>Should see</b>Top 5 by CPU</p>
+</div>
+<div class="cmd">
+<h3><code>du -h --max-depth=1</code><em>Big Folders</em></h3>
+<p>Shows big folders.</p>
+<pre><code>$ du -h --max-depth=1 /var | sort -h</code></pre>
+<p class="see"><b>Should see</b>420M /var/log</p>
+</div>
+<div class="cmd">
+<h3><code>docker ps</code><em>Later Courses</em></h3>
+<p>Docker is a later course. Not in bare Codespace.</p>
+<pre><code>$ docker ps</code></pre>
+<p class="see"><b>Should see</b>(later courses - not installed here)</p>
+</div>
+<div class="cmd">
+<h3><code>docker logs</code><em>Later Courses</em></h3>
+<p>Docker is a later course.</p>
+<pre><code>$ docker logs my-app</code></pre>
+<p class="see"><b>Should see</b>(later courses)</p>
+</div>
+<div class="cmd">
+<h3><code>kubectl get pods -A</code><em>Later Courses</em></h3>
+<p>Kubernetes is a later course. Not in bare Codespace.</p>
+<pre><code>$ kubectl get pods -A</code></pre>
+<p class="see"><b>Should see</b>(later courses - not installed here)</p>
+</div>
+<div class="cmd">
+<h3><code>kubectl logs</code><em>Later Courses</em></h3>
+<p>Kubernetes is a later course.</p>
+<pre><code>$ kubectl logs pod-name</code></pre>
+<p class="see"><b>Should see</b>(later courses)</p>
+</div>
+<div class="cmd">
+<h3><code>kubectl describe pod</code><em>Later Courses</em></h3>
+<p>Kubernetes is a later course.</p>
+<pre><code>$ kubectl describe pod pod-name</code></pre>
+<p class="see"><b>Should see</b>(later courses)</p>
+</div>
+<h2 id="walkthrough">Walkthrough, in order</h2><ol>
+<li>Scenario: Nginx not running</li>
+<li>1. Identify: curl -I http://localhost → Connection refused.</li>
+<li>2. Diagnose: sudo service nginx status → Not running. journalctl -u nginx -n 20 → Check why.</li>
+<li>3. Fix: sudo apt install -y nginx &amp;&amp; sudo service nginx start → Install if needed, then start.</li>
+<li>4. Verify: curl -I http://localhost → HTTP 200 OK, Server: nginx/1.24.0 (Ubuntu). If not, check ss -tuln |</li>
+<li>grep 80 for port conflict.</li>
+</ol>
+<h2 id="troubleshooting">Three beginner errors</h2><ol>
+<li><strong>Restarting without checking logs</strong>: You hide the cause. Fix: Logs first, restart second.</li>
+<li><strong>rm -rf to free disk</strong>: Can delete system files. Fix: Find big files first with du.</li>
+<li><strong>docker</strong>: command not found: Normal in bare Codespace. Fix: Docker and Kubernetes are later courses, not needed for</li>
+<li>this lesson.</li>
+</ol>
+<h2 id="practice">Practice task</h2><p>Run the Nginx scenario above: Stop Nginx, diagnose with logs, fix, verify with curl. Write the 4 steps + outputs in your portfolio.</p>
+<h2 id="quiz">Quiz</h2>
+<div class="q"><b>Question</b><p>Nginx shows 'Port already in use'. What do you check first?</p></div><details><summary>Show the answer</summary>
+<p><strong>Answer:</strong> ss -tulnp or lsof -i :80 to find which process is using port 80, before you restart.</p>
+<p><strong>Why the others are wrong:</strong> Restart blindly may fail again. Reinstall does not free the port.</p>
+</details>
+<h2>Your practice starts here</h2>
+<p>Your Practice — Start With Lesson 1</p>
+<p>Start with Lesson 1. Run the walkthrough. Push screenshots to portfolio.</p>
+<p>Then do one lesson per day. No rush. Learn to find, check, and fix.</p>
+<p>Next: Bash for DevOps. We go deeper on scripting, cron, and CI/CD.</p>
+<p>Join the Founding Waitlist</p>
+<p>Course has not started yet. Pricing and start date go to waitlist first.</p>
+<p>DM me on LinkedIn — I will send you the founding waitlist form (takes 2 minutes).</p>
+<p>Founding members get priority when the first cohort opens.</p>
+<p>CoraxShift DevOps Academy  Learn. Build. Deploy. Grow.  Nkechi Anna Ahanonye</p>
+<p>CoraxShift DevOps Academy — Original content. Lesson 6 tested in Codespaces (Ubuntu). Path:</p>
+<p>/workspaces/coraxshift-devops-academy. Nginx 1.24.0 (Ubuntu) verified HTTP 200 OK Dec 1, 2026.</p>
+<nav class="pager"><a href="11-bash-scripting-automation.html">← Lesson 11: Bash Scripting &amp; Automation</a><a href="../index.html" style="text-align:right">All 12 lessons →</a></nav>
+</div></main>
+<footer class="site"><div class="wrap">
+  <span>© 2026 Coraxshift DevOps Academy · Built by Nkechi Anna Ahanonye</span>
+  <span><a href="https://github.com/coraxshift-academy/coraxshift-devops-academy">Course repository</a> · <a href="https://www.linkedin.com/in/nkechiahanonye">LinkedIn</a></span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,204 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 11: Bash Scripting &amp; Automation · Coraxshift DevOps Academy</title>
+<meta name="description" content="Bash script = a file with Linux commands + logic (variables, if, loops, functions). You write it once, run it many times. Automation = run it on a.">
+<link rel="canonical" href="https://coraxshift-academy.github.io/free/linux/lessons/11-bash-scripting-automation.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lesson 11: Bash Scripting &amp; Automation · Coraxshift DevOps Academy">
+<meta property="og:description" content="Bash script = a file with Linux commands + logic (variables, if, loops, functions). You write it once, run it many times. Automation = run it on a.">
+<meta property="og:url" content="https://coraxshift-academy.github.io/free/linux/lessons/11-bash-scripting-automation.html">
+<meta property="og:site_name" content="Coraxshift DevOps Academy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Nkechi Anna Ahanonye">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Coraxshift DevOps Academy",
+   "item": "https://coraxshift-academy.github.io/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Free Linux lessons",
+   "item": "https://coraxshift-academy.github.io/free/linux/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Lesson 11: Bash Scripting & Automation",
+   "item": "https://coraxshift-academy.github.io/free/linux/lessons/11-bash-scripting-automation.html"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Lesson 11: Bash Scripting & Automation",
+ "description": "Bash script = a file with Linux commands + logic (variables, if, loops, functions). You write it once, run it many times. Automation = run it on a.",
+ "url": "https://coraxshift-academy.github.io/free/linux/lessons/11-bash-scripting-automation.html",
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://coraxshift-academy.github.io/free/linux/lessons/11-bash-scripting-automation.html"
+ },
+ "datePublished": "2026-12-09",
+ "dateModified": "2026-12-09",
+ "inLanguage": "en",
+ "timeRequired": "PT15M",
+ "educationalLevel": "Beginner",
+ "proficiencyLevel": "Beginner",
+ "teaches": [
+  "echo",
+  "read -p",
+  "if / else",
+  "for",
+  "while",
+  "function()",
+  "exit N",
+  "set -e",
+  "set -x",
+  "chmod +x",
+  "crontab -e",
+  "crontab -l"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Nkechi Anna Ahanonye",
+  "url": "https://www.linkedin.com/in/nkechiahanonye",
+  "jobTitle": "Cloud & DevOps Engineer"
+ },
+ "publisher": {
+  "@type": "EducationalOrganization",
+  "name": "Coraxshift DevOps Academy",
+  "url": "https://coraxshift-academy.github.io/index.html"
+ },
+ "isPartOf": {
+  "@type": "Course",
+  "name": "Free preview: Linux",
+  "url": "https://coraxshift-academy.github.io/free/linux/index.html"
+ },
+ "about": {
+  "@type": "Thing",
+  "name": "Linux command line"
+ }
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="brand"><b>Coraxshift</b><span>DevOps Academy</span></div>
+  <a href="../../../index.html">Academy home</a>
+</div></header>
+<main><div class="wrap">
+<nav class="crumbs"><a href="../../../index.html">Academy</a> › <a href="../index.html">Free Linux lessons</a> › Lesson 11</nav>
+<h1>Lesson 11: Bash Scripting &amp; Automation</h1>
+<div class="meta"><span>Beginner</span><span>about 15 minutes</span><span>12 commands</span><span>Lesson 11 of 12</span></div>
+<div class="def"><b>Definition first</b>Bash script = a file with Linux commands + logic (variables, if, loops, functions). You write it once, run it many times. Automation = run it on a schedule with cron, or in CI/CD.</div>
+<div class="note"><b>Where to run this:</b> Codespaces (Ubuntu). Write scripts in VS Code, make executable with chmod +x, run with ./script.sh. Test in safe folder first, never directly in production.</div>
+<nav class="toc"><div>On this page</div><ol><li><a href="#commands">Command reference</a></li><li><a href="#walkthrough">Walkthrough</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#practice">Practice task</a></li><li><a href="#quiz">Quiz</a></li></ol></nav>
+<h2 id="commands">Command reference</h2>
+<div class="cmd">
+<h3><code>echo</code><em>Print Text</em></h3>
+<p>Prints text / output. echo 'Hello CoraxReads'</p>
+<p class="see"><b>Should see</b>Hello CoraxReads</p>
+</div>
+<div class="cmd">
+<h3><code>read -p</code><em>Take Input</em></h3>
+<p>Asks user for input. read -p 'Enter name: ' USER Stores a value. Uses value of variable. Uses output of command as value.</p>
+<pre><code>$ VAR — Use Variable (...) — Command Substitution</code></pre>
+<p class="see"><b>Should see</b>DATE=2026-12-01</p>
+</div>
+<div class="cmd">
+<h3><code>if / else</code><em>If-Else</em></h3>
+<p>Runs if condition is true. if [ $AGE -ge 18 ]; then echo Adult; fi</p>
+<p class="see"><b>Should see</b>Adult</p>
+</div>
+<div class="cmd">
+<h3><code>for</code><em>For Loop</em></h3>
+<p>Repeats for list. for i in 1 2 3; do echo $i; done</p>
+<p class="see"><b>Should see</b>1 2 3</p>
+</div>
+<div class="cmd">
+<h3><code>while</code><em>While Loop</em></h3>
+<p>Repeats while true. count=1; while [ $count -le 3 ]; do echo</p>
+<pre><code>$ count; count=$((count+1)); done</code></pre>
+<p class="see"><b>Should see</b>1 2 3</p>
+</div>
+<div class="cmd">
+<h3><code>function()</code><em>Function</em></h3>
+<p>Reusable block. check_service() { echo Checking; }</p>
+<p class="see"><b>Should see</b>Defines function</p>
+</div>
+<div class="cmd">
+<h3><code>exit N</code><em>Exit Code</em></h3>
+<p>Exits with code. 0 = success. exit 0</p>
+<p class="see"><b>Should see</b>Exit code 0</p>
+</div>
+<div class="cmd">
+<h3><code>set -e</code><em>Stop on Error</em></h3>
+<p>Stops script on first error. set -e</p>
+<p class="see"><b>Should see</b>Stops on error</p>
+</div>
+<div class="cmd">
+<h3><code>set -x</code><em>Debug Mode</em></h3>
+<p>Prints commands as they run. set -x</p>
+<p class="see"><b>Should see</b>Shows + commands</p>
+</div>
+<div class="cmd">
+<h3><code>chmod +x</code><em>Make Executable</em></h3>
+<p>Makes script runnable.</p>
+<pre><code>$ chmod +x script.sh</code></pre>
+<p class="see"><b>Should see</b>-rwxr-xr-x script.sh</p>
+</div>
+<div class="cmd">
+<h3><code>crontab -e</code><em>Schedule with Cron</em></h3>
+<p>Edits cron schedule. 0 2 * * * /opt/backup.sh</p>
+<p class="see"><b>Should see</b>Runs daily 2 AM</p>
+</div>
+<div class="cmd">
+<h3><code>crontab -l</code><em>List Cron Jobs</em></h3>
+<p>Lists your cron jobs.</p>
+<pre><code>$ crontab -l</code></pre>
+<p class="see"><b>Should see</b>0 2 * * * /opt/backup.sh</p>
+</div>
+<h2 id="walkthrough">Walkthrough, in order</h2><ol>
+<li>Script: system_info.sh</li>
+<li>#!/bin/bash</li>
+<li># Purpose: Show system info</li>
+<li>echo "Hostname: $(hostname)"</li>
+<li>echo "OS: $(uname -o)"</li>
+<li>echo "Kernel: $(uname -r)"</li>
+<li>echo "Disk:"</li>
+<li>df -h | grep -E '/$'</li>
+<li>Run: chmod +x system_info.sh &amp;&amp; ./system_info.sh → Should show hostname, OS, kernel, disk.</li>
+</ol>
+<h2 id="troubleshooting">Three beginner errors</h2><ol>
+<li><strong>Permission denied on ./script.sh</strong>: No x. Fix: chmod +x script.sh.</li>
+<li><strong>$VAR is empty</strong>: You used spaces around =. Fix: NAME='CoraxReads', not NAME = 'CoraxReads'.</li>
+<li><strong>Not quoting "$VAR"</strong>: Breaks on spaces. Fix: Always "$VAR".</li>
+<li><strong>Cron not running</strong>: Wrong cron syntax or path. Fix: Use absolute paths in cron, check with crontab -l.</li>
+</ol>
+<h2 id="practice">Practice task</h2><p>Write system_info.sh, make executable, run it, screenshot output. Then add one line: echo "Uptime: $(uptime)" and run again.</p>
+<h2 id="quiz">Quiz</h2>
+<div class="q"><b>Question</b><p>Why must the first line be #!/bin/bash?</p></div><details><summary>Show the answer</summary>
+<p><strong>Answer:</strong> It tells the system which interpreter to use to run the script. Without it, it may run with wrong shell.</p>
+<p><strong>Why the others are wrong:</strong> Comments do not run code. chmod makes executable, not interpreter.</p>
+</details>
+<nav class="pager"><a href="10-archiving-compression-remote-transfer.html">← Lesson 10: Archiving, Compression &amp; Remote Transfer</a><a href="12-advanced-devops-troubleshooting.html" style="text-align:right">Lesson 12: Advanced DevOps &amp; Troubleshooting →</a></nav>
+</div></main>
+<footer class="site"><div class="wrap">
+  <span>© 2026 Coraxshift DevOps Academy · Built by Nkechi Anna Ahanonye</span>
+  <span><a href="https://github.com/coraxshift-academy/coraxshift-devops-academy">Course repository</a> · <a href="https://www.linkedin.com/in/nkechiahanonye">LinkedIn</a></span>
+</div></footer>
+</body>
+</html>
