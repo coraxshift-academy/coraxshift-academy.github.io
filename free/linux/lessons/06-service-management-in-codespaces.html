@@ -1,0 +1,223 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 6: Service Management in Codespaces · Coraxshift DevOps Academy</title>
+<meta name="description" content="Service = a program that runs in background for others, like Nginx web server. In Codespaces, you use service to start and stop it. On a real server,.">
+<link rel="canonical" href="https://coraxshift-academy.github.io/free/linux/lessons/06-service-management-in-codespaces.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lesson 6: Service Management in Codespaces · Coraxshift DevOps Academy">
+<meta property="og:description" content="Service = a program that runs in background for others, like Nginx web server. In Codespaces, you use service to start and stop it. On a real server,.">
+<meta property="og:url" content="https://coraxshift-academy.github.io/free/linux/lessons/06-service-management-in-codespaces.html">
+<meta property="og:site_name" content="Coraxshift DevOps Academy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Nkechi Anna Ahanonye">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Coraxshift DevOps Academy",
+   "item": "https://coraxshift-academy.github.io/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Free Linux lessons",
+   "item": "https://coraxshift-academy.github.io/free/linux/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Lesson 6: Service Management in Codespaces",
+   "item": "https://coraxshift-academy.github.io/free/linux/lessons/06-service-management-in-codespaces.html"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Lesson 6: Service Management in Codespaces",
+ "description": "Service = a program that runs in background for others, like Nginx web server. In Codespaces, you use service to start and stop it. On a real server,.",
+ "url": "https://coraxshift-academy.github.io/free/linux/lessons/06-service-management-in-codespaces.html",
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://coraxshift-academy.github.io/free/linux/lessons/06-service-management-in-codespaces.html"
+ },
+ "datePublished": "2026-12-09",
+ "dateModified": "2026-12-09",
+ "inLanguage": "en",
+ "timeRequired": "PT15M",
+ "educationalLevel": "Beginner",
+ "proficiencyLevel": "Beginner",
+ "teaches": [
+  "apt install nginx",
+  "service nginx status",
+  "service nginx start",
+  "service nginx stop",
+  "service nginx restart",
+  "systemctl status nginx",
+  "systemctl start nginx",
+  "systemctl enable nginx",
+  "systemctl disable nginx",
+  "systemctl is-active nginx",
+  "journalctl -u nginx",
+  "journalctl -xe",
+  "journalctl -f",
+  "curl -I localhost"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Nkechi Anna Ahanonye",
+  "url": "https://www.linkedin.com/in/nkechiahanonye",
+  "jobTitle": "Cloud & DevOps Engineer"
+ },
+ "publisher": {
+  "@type": "EducationalOrganization",
+  "name": "Coraxshift DevOps Academy",
+  "url": "https://coraxshift-academy.github.io/index.html"
+ },
+ "isPartOf": {
+  "@type": "Course",
+  "name": "Free preview: Linux",
+  "url": "https://coraxshift-academy.github.io/free/linux/index.html"
+ },
+ "about": {
+  "@type": "Thing",
+  "name": "Linux command line"
+ }
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="brand"><b>Coraxshift</b><span>DevOps Academy</span></div>
+  <a href="../../../index.html">Academy home</a>
+</div></header>
+<main><div class="wrap">
+<nav class="crumbs"><a href="../../../index.html">Academy</a> › <a href="../index.html">Free Linux lessons</a> › Lesson 6</nav>
+<h1>Lesson 6: Service Management in Codespaces</h1>
+<div class="meta"><span>Beginner</span><span>about 15 minutes</span><span>14 commands</span><span>Lesson 6 of 12</span></div>
+<div class="def"><b>Definition first</b>Service = a program that runs in background for others, like Nginx web server. In Codespaces, you use service to start and stop it. On a real server, you use systemctl.</div>
+<div class="note"><b>Where to run this:</b> Codespaces (Ubuntu): Use service, NOT systemctl. On a real VM / EC2, use systemctl. Lesson 6 tested in Codespaces: Nginx 1.24.0 (Ubuntu) — HTTP 200 OK verified Dec 1, 2026.</div>
+<nav class="toc"><div>On this page</div><ol><li><a href="#commands">Command reference</a></li><li><a href="#walkthrough">Walkthrough</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#practice">Practice task</a></li><li><a href="#quiz">Quiz</a></li></ol></nav>
+<h2 id="commands">Command reference</h2>
+<div class="cmd">
+<h3><code>apt install nginx</code><em>Install First</em></h3>
+<p>Installs Nginx. Do this BEFORE service start.</p>
+<pre><code>$ sudo apt install -y nginx</code></pre>
+<p class="see"><b>Should see</b>Setting up nginx</p>
+</div>
+<div class="cmd">
+<h3><code>service nginx status</code><em>Check Service</em></h3>
+<p>Shows if Nginx is running. Only works after install.</p>
+<pre><code>$ sudo service nginx status</code></pre>
+<p class="see"><b>Should see</b>* nginx is running</p>
+</div>
+<div class="cmd">
+<h3><code>service nginx start</code><em>Start Service</em></h3>
+<p>Starts Nginx.</p>
+<pre><code>$ sudo service nginx start</code></pre>
+<p class="see"><b>Should see</b>* Starting nginx [ OK ]</p>
+</div>
+<div class="cmd">
+<h3><code>service nginx stop</code><em>Stop Service</em></h3>
+<p>Stops Nginx.</p>
+<pre><code>$ sudo service nginx stop</code></pre>
+<p class="see"><b>Should see</b>* Stopping nginx</p>
+</div>
+<div class="cmd">
+<h3><code>service nginx restart</code><em>Restart Service</em></h3>
+<p>Restarts Nginx.</p>
+<pre><code>$ sudo service nginx restart</code></pre>
+<p class="see"><b>Should see</b>* Restarting nginx</p>
+</div>
+<div class="cmd">
+<h3><code>systemctl status nginx</code><em>Check (Real VM)</em></h3>
+<p>On real VM only.</p>
+<pre><code>$ sudo systemctl status nginx</code></pre>
+<p class="see"><b>Should see</b>Active: active (running)</p>
+</div>
+<div class="cmd">
+<h3><code>systemctl start nginx</code><em>Start (Real VM)</em></h3>
+<p>On real VM only.</p>
+<pre><code>$ sudo systemctl start nginx</code></pre>
+<p class="see"><b>Should see</b>Started nginx</p>
+</div>
+<div class="cmd">
+<h3><code>systemctl enable nginx</code><em>Enable on Boot</em></h3>
+<p>Starts on boot (real VM).</p>
+<pre><code>$ sudo systemctl enable nginx</code></pre>
+<p class="see"><b>Should see</b>Created symlink</p>
+</div>
+<div class="cmd">
+<h3><code>systemctl disable nginx</code><em>Disable on Boot</em></h3>
+<p>Stops auto-start.</p>
+<pre><code>$ sudo systemctl disable nginx</code></pre>
+<p class="see"><b>Should see</b>Removed symlink</p>
+</div>
+<div class="cmd">
+<h3><code>systemctl is-active nginx</code><em>Is Active?</em></h3>
+<p>Checks if active.</p>
+<pre><code>$ systemctl is-active nginx</code></pre>
+<p class="see"><b>Should see</b>active</p>
+</div>
+<div class="cmd">
+<h3><code>journalctl -u nginx</code><em>Logs for Service</em></h3>
+<p>Reads logs for a service.</p>
+<pre><code>$ journalctl -u nginx -n 20</code></pre>
+<p class="see"><b>Should see</b>Last 20 Nginx logs</p>
+</div>
+<div class="cmd">
+<h3><code>journalctl -xe</code><em>Detailed Logs</em></h3>
+<p>Shows detailed system logs.</p>
+<pre><code>$ journalctl -xe</code></pre>
+<p class="see"><b>Should see</b>Recent errors + context</p>
+</div>
+<div class="cmd">
+<h3><code>journalctl -f</code><em>Follow Logs Live</em></h3>
+<p>Follows logs live.</p>
+<pre><code>$ journalctl -f</code></pre>
+<p class="see"><b>Should see</b>New logs appear</p>
+</div>
+<div class="cmd">
+<h3><code>curl -I localhost</code><em>Test Web Server</em></h3>
+<p>Checks if web server answers.</p>
+<pre><code>$ curl -I http://localhost</code></pre>
+<p class="see"><b>Should see</b>HTTP/1.1 200 OK</p>
+</div>
+<h2 id="walkthrough">Walkthrough, in order</h2><ol>
+<li>0. Install first — do NOT skip: sudo apt update &amp;&amp; sudo apt install -y nginx → If you skip this, service</li>
+<li>nginx status will say nginx: unrecognized service. That is not a bug, it means Nginx is not installed yet.</li>
+<li>1. sudo service nginx start → In Codespaces, use service.</li>
+<li>2. sudo service nginx status → Should say running.</li>
+<li>3. curl -I http://localhost → Should say HTTP 200 OK, Server: nginx/1.24.0 (Ubuntu).</li>
+<li>4. sudo service nginx stop &amp;&amp; sudo service nginx status → Should say not running.</li>
+</ol>
+<h2 id="troubleshooting">Three beginner errors</h2><ol>
+<li><strong>nginx</strong>: unrecognized service: You skipped install. Fix: sudo apt install -y nginx, then start.</li>
+<li><strong>systemctl</strong>: System has not been booted with systemd: You are in Codespaces. Fix: Use service, not systemctl.</li>
+<li><strong>invoke-rc.d</strong>: could not determine runlevel: Normal in Codespaces during install. Ignore it. Start Nginx yourself with</li>
+<li>service.</li>
+</ol>
+<h2 id="practice">Practice task</h2><p>Install Nginx, start with service, verify with curl -I (200 OK), stop it, verify it is stopped. Write the outputs.</p>
+<h2 id="quiz">Quiz</h2>
+<div class="q"><b>Question</b><p>In Codespaces, why do you use service, not systemctl?</p></div><details><summary>Show the answer</summary>
+<p><strong>Answer:</strong> Because Codespaces container does not boot with systemd, so systemctl will error. service works there.</p>
+<p><strong>Why the others are wrong:</strong> systemctl works on real VM, not in Codespaces container.</p>
+</details>
+<nav class="pager"><a href="05-process-job-management.html">← Lesson 5: Process &amp; Job Management</a><a href="07-networking-connectivity.html" style="text-align:right">Lesson 7: Networking &amp; Connectivity →</a></nav>
+</div></main>
+<footer class="site"><div class="wrap">
+  <span>© 2026 Coraxshift DevOps Academy · Built by Nkechi Anna Ahanonye</span>
+  <span><a href="https://github.com/coraxshift-academy/coraxshift-devops-academy">Course repository</a> · <a href="https://www.linkedin.com/in/nkechiahanonye">LinkedIn</a></span>
+</div></footer>
+</body>
+</html>

@@ -1,0 +1,235 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 2: Files, Logs &amp; Text Processing · Coraxshift DevOps Academy</title>
+<meta name="description" content="Logs tell you what happened. Text tools let you read, search, and cut logs without opening a huge file in an editor.">
+<link rel="canonical" href="https://coraxshift-academy.github.io/free/linux/lessons/02-files-logs-text-processing.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lesson 2: Files, Logs &amp; Text Processing · Coraxshift DevOps Academy">
+<meta property="og:description" content="Logs tell you what happened. Text tools let you read, search, and cut logs without opening a huge file in an editor.">
+<meta property="og:url" content="https://coraxshift-academy.github.io/free/linux/lessons/02-files-logs-text-processing.html">
+<meta property="og:site_name" content="Coraxshift DevOps Academy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Nkechi Anna Ahanonye">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Coraxshift DevOps Academy",
+   "item": "https://coraxshift-academy.github.io/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Free Linux lessons",
+   "item": "https://coraxshift-academy.github.io/free/linux/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Lesson 2: Files, Logs & Text Processing",
+   "item": "https://coraxshift-academy.github.io/free/linux/lessons/02-files-logs-text-processing.html"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Lesson 2: Files, Logs & Text Processing",
+ "description": "Logs tell you what happened. Text tools let you read, search, and cut logs without opening a huge file in an editor.",
+ "url": "https://coraxshift-academy.github.io/free/linux/lessons/02-files-logs-text-processing.html",
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://coraxshift-academy.github.io/free/linux/lessons/02-files-logs-text-processing.html"
+ },
+ "datePublished": "2026-12-09",
+ "dateModified": "2026-12-09",
+ "inLanguage": "en",
+ "timeRequired": "PT15M",
+ "educationalLevel": "Beginner",
+ "proficiencyLevel": "Beginner",
+ "teaches": [
+  "cat",
+  "tac",
+  "less",
+  "head",
+  "tail",
+  "tail -f",
+  "grep",
+  "grep -i",
+  "grep -r",
+  "wc",
+  "sort | uniq",
+  "awk",
+  "sed",
+  "cut",
+  "diff",
+  "tr"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Nkechi Anna Ahanonye",
+  "url": "https://www.linkedin.com/in/nkechiahanonye",
+  "jobTitle": "Cloud & DevOps Engineer"
+ },
+ "publisher": {
+  "@type": "EducationalOrganization",
+  "name": "Coraxshift DevOps Academy",
+  "url": "https://coraxshift-academy.github.io/index.html"
+ },
+ "isPartOf": {
+  "@type": "Course",
+  "name": "Free preview: Linux",
+  "url": "https://coraxshift-academy.github.io/free/linux/index.html"
+ },
+ "about": {
+  "@type": "Thing",
+  "name": "Linux command line"
+ }
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="brand"><b>Coraxshift</b><span>DevOps Academy</span></div>
+  <a href="../../../index.html">Academy home</a>
+</div></header>
+<main><div class="wrap">
+<nav class="crumbs"><a href="../../../index.html">Academy</a> › <a href="../index.html">Free Linux lessons</a> › Lesson 2</nav>
+<h1>Lesson 2: Files, Logs &amp; Text Processing</h1>
+<div class="meta"><span>Beginner</span><span>about 15 minutes</span><span>16 commands</span><span>Lesson 2 of 12</span></div>
+<div class="def"><b>Definition first</b>Logs tell you what happened. Text tools let you read, search, and cut logs without opening a huge file in an editor.</div>
+<div class="note"><b>Where to run this:</b> Codespaces (Ubuntu). Logs live in /var/log. Use tail -f for live logs.</div>
+<nav class="toc"><div>On this page</div><ol><li><a href="#commands">Command reference</a></li><li><a href="#walkthrough">Walkthrough</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#practice">Practice task</a></li><li><a href="#quiz">Quiz</a></li></ol></nav>
+<h2 id="commands">Command reference</h2>
+<div class="cmd">
+<h3><code>cat</code><em>Show Whole File</em></h3>
+<p>Shows whole file.</p>
+<pre><code>$ cat app.log</code></pre>
+<p class="see"><b>Should see</b>Starting application...</p>
+</div>
+<div class="cmd">
+<h3><code>tac</code><em>Reverse cat</em></h3>
+<p>Shows last line first.</p>
+<pre><code>$ tac app.log</code></pre>
+<p class="see"><b>Should see</b>Application is running...</p>
+</div>
+<div class="cmd">
+<h3><code>less</code><em>View with Paging</em></h3>
+<p>Scroll large file. Press q to quit.</p>
+<pre><code>$ less /var/log/syslog</code></pre>
+<p class="see"><b>Should see</b>(scrollable view)</p>
+</div>
+<div class="cmd">
+<h3><code>head</code><em>First N Lines</em></h3>
+<p>Shows start. Default 10.</p>
+<pre><code>$ head -n 5 app.log</code></pre>
+<p class="see"><b>Should see</b>First 5 lines</p>
+</div>
+<div class="cmd">
+<h3><code>tail</code><em>Last N Lines</em></h3>
+<p>Shows end.</p>
+<pre><code>$ tail -n 20 app.log</code></pre>
+<p class="see"><b>Should see</b>Last 20 lines</p>
+</div>
+<div class="cmd">
+<h3><code>tail -f</code><em>Follow Live</em></h3>
+<p>Follows log as it grows.</p>
+<pre><code>$ tail -f /var/log/nginx/access.log</code></pre>
+<p class="see"><b>Should see</b>New lines appear live</p>
+</div>
+<div class="cmd">
+<h3><code>grep</code><em>Search Text</em></h3>
+<p>Searches for a pattern.</p>
+<pre><code>$ grep 'error' app.log</code></pre>
+<p class="see"><b>Should see</b>Lines containing error</p>
+</div>
+<div class="cmd">
+<h3><code>grep -i</code><em>Case-Insensitive Search</em></h3>
+<p>Ignores upper/lower.</p>
+<pre><code>$ grep -i 'ERROR' app.log</code></pre>
+<p class="see"><b>Should see</b>error / Error / ERROR</p>
+</div>
+<div class="cmd">
+<h3><code>grep -r</code><em>Recursive Search</em></h3>
+<p>Searches in folder + subfolders.</p>
+<pre><code>$ grep -r 'TODO' ./app</code></pre>
+<p class="see"><b>Should see</b>./app/index.js: TODO fix</p>
+</div>
+<div class="cmd">
+<h3><code>wc</code><em>Count Lines/Words</em></h3>
+<p>Counts lines, words, bytes.</p>
+<pre><code>$ wc -l -w app.log</code></pre>
+<p class="see"><b>Should see</b>120 560 app.log</p>
+</div>
+<div class="cmd">
+<h3><code>sort | uniq</code><em>Sort + Deduplicate</em></h3>
+<p>Sort, then remove duplicates.</p>
+<pre><code>$ sort names.txt | uniq</code></pre>
+<p class="see"><b>Should see</b>Sorted unique names</p>
+</div>
+<div class="cmd">
+<h3><code>awk</code><em>Print Columns</em></h3>
+<p>Prints columns or reports.</p>
+<pre><code>$ awk '{print $1}' users.txt</code></pre>
+<p class="see"><b>Should see</b>First column</p>
+</div>
+<div class="cmd">
+<h3><code>sed</code><em>Replace Text</em></h3>
+<p>Replaces in a stream.</p>
+<pre><code>$ sed 's/http/https/g' file.txt</code></pre>
+<p class="see"><b>Should see</b>https://...</p>
+</div>
+<div class="cmd">
+<h3><code>cut</code><em>Cut Columns</em></h3>
+<p>Cuts columns by delimiter.</p>
+<pre><code>$ cut -d' ' -f1,3 access.log</code></pre>
+<p class="see"><b>Should see</b>IP + status</p>
+</div>
+<div class="cmd">
+<h3><code>diff</code><em>Compare Files</em></h3>
+<p>Shows differences.</p>
+<pre><code>$ diff old.txt new.txt</code></pre>
+<p class="see"><b>Should see</b>&lt; old, &gt; new</p>
+</div>
+<div class="cmd">
+<h3><code>tr</code><em>Translate Chars</em></h3>
+<p>Replaces chars.</p>
+<pre><code>$ echo hello | tr 'a-z' 'A-Z'</code></pre>
+<p class="see"><b>Should see</b>HELLO</p>
+</div>
+<h2 id="walkthrough">Walkthrough, in order</h2><ol>
+<li>1. cat app.log → Check it exists.</li>
+<li>2. grep -i 'error' app.log → Only error lines.</li>
+<li>3. tail -f /var/log/nginx/access.log → Open another terminal, curl -I http://localhost, watch new line</li>
+<li>appear.</li>
+<li>4. wc -l app.log → How many lines?</li>
+</ol>
+<h2 id="troubleshooting">Three beginner errors</h2><ol>
+<li><strong>grep finds nothing</strong>: Case? Fix: grep -i.</li>
+<li><strong>tail -f shows nothing</strong>: No new logs yet. Fix: Generate traffic with curl.</li>
+<li><strong>Permission denied on /var/log</strong>: Need sudo for some logs. Fix: sudo tail or check your own logs in coraxreads/logs.</li>
+</ol>
+<h2 id="practice">Practice task</h2><p>Find how many times 'error' appears in app.log: grep -c -i 'error' app.log. Write the number in your portfolio.</p>
+<h2 id="quiz">Quiz</h2>
+<div class="q"><b>Question</b><p>Which command follows a log live?</p></div><details><summary>Show the answer</summary>
+<p><strong>Answer:</strong> tail -f — f = follow. head shows start, cat shows all at once, not live.</p>
+<p><strong>Why the others are wrong:</strong> cat = whole file once. head = first lines only. grep = search, not follow.</p>
+</details>
+<nav class="pager"><a href="01-filesystem-commands.html">← Lesson 1: Filesystem Commands</a><a href="03-permissions-ownership-special-permissions.html" style="text-align:right">Lesson 3: Permissions, Ownership &amp; Special Permissions →</a></nav>
+</div></main>
+<footer class="site"><div class="wrap">
+  <span>© 2026 Coraxshift DevOps Academy · Built by Nkechi Anna Ahanonye</span>
+  <span><a href="https://github.com/coraxshift-academy/coraxshift-devops-academy">Course repository</a> · <a href="https://www.linkedin.com/in/nkechiahanonye">LinkedIn</a></span>
+</div></footer>
+</body>
+</html>

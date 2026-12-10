@@ -1,0 +1,221 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Lesson 4: Users, Groups &amp; Sudo · Coraxshift DevOps Academy</title>
+<meta name="description" content="User = who you are. Group = which team you belong to. Sudo = run one command as root, without logging in as root.">
+<link rel="canonical" href="https://coraxshift-academy.github.io/free/linux/lessons/04-users-groups-sudo.html">
+<meta property="og:type" content="article">
+<meta property="og:title" content="Lesson 4: Users, Groups &amp; Sudo · Coraxshift DevOps Academy">
+<meta property="og:description" content="User = who you are. Group = which team you belong to. Sudo = run one command as root, without logging in as root.">
+<meta property="og:url" content="https://coraxshift-academy.github.io/free/linux/lessons/04-users-groups-sudo.html">
+<meta property="og:site_name" content="Coraxshift DevOps Academy">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="author" content="Nkechi Anna Ahanonye">
+<link rel="stylesheet" href="../assets/lesson.css">
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "BreadcrumbList",
+ "itemListElement": [
+  {
+   "@type": "ListItem",
+   "position": 1,
+   "name": "Coraxshift DevOps Academy",
+   "item": "https://coraxshift-academy.github.io/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 2,
+   "name": "Free Linux lessons",
+   "item": "https://coraxshift-academy.github.io/free/linux/index.html"
+  },
+  {
+   "@type": "ListItem",
+   "position": 3,
+   "name": "Lesson 4: Users, Groups & Sudo",
+   "item": "https://coraxshift-academy.github.io/free/linux/lessons/04-users-groups-sudo.html"
+  }
+ ]
+}
+</script>
+<script type="application/ld+json">
+{
+ "@context": "https://schema.org",
+ "@type": "TechArticle",
+ "headline": "Lesson 4: Users, Groups & Sudo",
+ "description": "User = who you are. Group = which team you belong to. Sudo = run one command as root, without logging in as root.",
+ "url": "https://coraxshift-academy.github.io/free/linux/lessons/04-users-groups-sudo.html",
+ "mainEntityOfPage": {
+  "@type": "WebPage",
+  "@id": "https://coraxshift-academy.github.io/free/linux/lessons/04-users-groups-sudo.html"
+ },
+ "datePublished": "2026-12-09",
+ "dateModified": "2026-12-09",
+ "inLanguage": "en",
+ "timeRequired": "PT15M",
+ "educationalLevel": "Beginner",
+ "proficiencyLevel": "Beginner",
+ "teaches": [
+  "whoami",
+  "id",
+  "groups",
+  "useradd",
+  "usermod -aG",
+  "userdel",
+  "userdel -r",
+  "passwd",
+  "groupadd",
+  "groupdel",
+  "sudo",
+  "sudo -i",
+  "su -",
+  "getent passwd"
+ ],
+ "author": {
+  "@type": "Person",
+  "name": "Nkechi Anna Ahanonye",
+  "url": "https://www.linkedin.com/in/nkechiahanonye",
+  "jobTitle": "Cloud & DevOps Engineer"
+ },
+ "publisher": {
+  "@type": "EducationalOrganization",
+  "name": "Coraxshift DevOps Academy",
+  "url": "https://coraxshift-academy.github.io/index.html"
+ },
+ "isPartOf": {
+  "@type": "Course",
+  "name": "Free preview: Linux",
+  "url": "https://coraxshift-academy.github.io/free/linux/index.html"
+ },
+ "about": {
+  "@type": "Thing",
+  "name": "Linux command line"
+ }
+}
+</script>
+</head>
+<body>
+<header class="site"><div class="wrap">
+  <div class="brand"><b>Coraxshift</b><span>DevOps Academy</span></div>
+  <a href="../../../index.html">Academy home</a>
+</div></header>
+<main><div class="wrap">
+<nav class="crumbs"><a href="../../../index.html">Academy</a> › <a href="../index.html">Free Linux lessons</a> › Lesson 4</nav>
+<h1>Lesson 4: Users, Groups &amp; Sudo</h1>
+<div class="meta"><span>Beginner</span><span>about 15 minutes</span><span>14 commands</span><span>Lesson 4 of 12</span></div>
+<div class="def"><b>Definition first</b>User = who you are. Group = which team you belong to. Sudo = run one command as root, without logging in as root.</div>
+<div class="note"><b>Where to run this:</b> Codespaces (Ubuntu). Your user is codespace. Do NOT work as root daily. Use sudo for one command, then back to normal user.</div>
+<nav class="toc"><div>On this page</div><ol><li><a href="#commands">Command reference</a></li><li><a href="#walkthrough">Walkthrough</a></li><li><a href="#troubleshooting">Troubleshooting</a></li><li><a href="#practice">Practice task</a></li><li><a href="#quiz">Quiz</a></li></ol></nav>
+<h2 id="commands">Command reference</h2>
+<div class="cmd">
+<h3><code>whoami</code><em>Current User</em></h3>
+<p>Shows who you are.</p>
+<pre><code>$ whoami</code></pre>
+<p class="see"><b>Should see</b>codespace</p>
+</div>
+<div class="cmd">
+<h3><code>id</code><em>User + Groups</em></h3>
+<p>Shows uid, gid, groups.</p>
+<pre><code>$ id codespace</code></pre>
+<p class="see"><b>Should see</b>uid=1000(codespace) gid=1000</p>
+</div>
+<div class="cmd">
+<h3><code>groups</code><em>Your Groups</em></h3>
+<p>Lists groups you belong to.</p>
+<pre><code>$ groups</code></pre>
+<p class="see"><b>Should see</b>codespace sudo docker</p>
+</div>
+<div class="cmd">
+<h3><code>useradd</code><em>Create User</em></h3>
+<p>Creates new user (sudo). Prints nothing on success.</p>
+<pre><code>$ sudo useradd -m -s /bin/bash -G devops anush</code></pre>
+<p class="see"><b>Should see</b>(no output - success)</p>
+</div>
+<div class="cmd">
+<h3><code>usermod -aG</code><em>Add to Group</em></h3>
+<p>Adds user to group, keeps old groups.</p>
+<pre><code>$ sudo usermod -aG docker anush</code></pre>
+<p class="see"><b>Should see</b>(no output - success)</p>
+</div>
+<div class="cmd">
+<h3><code>userdel</code><em>Delete User</em></h3>
+<p>Removes user.</p>
+<pre><code>$ sudo userdel anush</code></pre>
+<p class="see"><b>Should see</b>(no output - success)</p>
+</div>
+<div class="cmd">
+<h3><code>userdel -r</code><em>Delete + Home</em></h3>
+<p>Removes user + home folder.</p>
+<pre><code>$ sudo userdel -r testuser</code></pre>
+<p class="see"><b>Should see</b>(no output - success)</p>
+</div>
+<div class="cmd">
+<h3><code>passwd</code><em>Set Password</em></h3>
+<p>Sets/changes password.</p>
+<pre><code>$ sudo passwd anush</code></pre>
+<p class="see"><b>Should see</b>passwd: password updated</p>
+</div>
+<div class="cmd">
+<h3><code>groupadd</code><em>Create Group</em></h3>
+<p>Creates new group. Prints nothing on success.</p>
+<pre><code>$ sudo groupadd devops</code></pre>
+<p class="see"><b>Should see</b>(no output - success)</p>
+</div>
+<div class="cmd">
+<h3><code>groupdel</code><em>Delete Group</em></h3>
+<p>Removes group.</p>
+<pre><code>$ sudo groupdel devops</code></pre>
+<p class="see"><b>Should see</b>(no output - success)</p>
+</div>
+<div class="cmd">
+<h3><code>sudo</code><em>Run as Root</em></h3>
+<p>Runs one command as root.</p>
+<pre><code>$ sudo apt update</code></pre>
+<p class="see"><b>Should see</b>(runs as root)</p>
+</div>
+<div class="cmd">
+<h3><code>sudo -i</code><em>Root Shell</em></h3>
+<p>Opens root shell. Use carefully.</p>
+<pre><code>$ sudo -i</code></pre>
+<p class="see"><b>Should see</b># prompt = root</p>
+</div>
+<div class="cmd">
+<h3><code>su -</code><em>Switch User</em></h3>
+<p>Switches to another user.</p>
+<pre><code>$ su - anush</code></pre>
+<p class="see"><b>Should see</b>$ prompt = anush</p>
+</div>
+<div class="cmd">
+<h3><code>getent passwd</code><em>List Users</em></h3>
+<p>Lists users from database.</p>
+<pre><code>$ getent passwd | grep anush</code></pre>
+<p class="see"><b>Should see</b>anush:x:1001:1001::/home/anush</p>
+</div>
+<h2 id="walkthrough">Walkthrough, in order</h2><ol>
+<li>1. whoami &amp;&amp; id → Check who you are.</li>
+<li>2. sudo groupadd devops &amp;&amp; sudo useradd -m -s /bin/bash -G devops testdev → Both print nothing =</li>
+<li>success. Verify with next step.</li>
+<li>3. id testdev → Should show devops group. This is your proof, not the useradd output.</li>
+<li>4. sudo userdel -r testdev &amp;&amp; sudo groupdel devops → Clean up test user.</li>
+</ol>
+<h2 id="troubleshooting">Three beginner errors</h2><ol>
+<li><strong>useradd</strong>: Permission denied: Need sudo. Fix: sudo useradd.</li>
+<li><strong>usermod removed old groups</strong>: You forgot -a. Fix: Always usermod -aG, never usermod -G alone.</li>
+<li><strong>sudo</strong>: user not in sudoers: User not in sudo group. Fix: Admin must add them with usermod -aG sudo.</li>
+</ol>
+<h2 id="practice">Practice task</h2><p>Create a test group + test user, verify with id, then delete both. Write the 4 commands in your portfolio.</p>
+<h2 id="quiz">Quiz</h2>
+<div class="q"><b>Question</b><p>Why must you use usermod -aG, not just -G?</p></div><details><summary>Show the answer</summary>
+<p><strong>Answer:</strong> Because -a keeps old groups, -G alone replaces them and can lock you out of sudo/docker.</p>
+<p><strong>Why the others are wrong:</strong> -G alone does not add, it replaces.</p>
+</details>
+<nav class="pager"><a href="03-permissions-ownership-special-permissions.html">← Lesson 3: Permissions, Ownership &amp; Special Permissions</a><a href="05-process-job-management.html" style="text-align:right">Lesson 5: Process &amp; Job Management →</a></nav>
+</div></main>
+<footer class="site"><div class="wrap">
+  <span>© 2026 Coraxshift DevOps Academy · Built by Nkechi Anna Ahanonye</span>
+  <span><a href="https://github.com/coraxshift-academy/coraxshift-devops-academy">Course repository</a> · <a href="https://www.linkedin.com/in/nkechiahanonye">LinkedIn</a></span>
+</div></footer>
+</body>
+</html>
